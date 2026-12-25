@@ -1,0 +1,1133 @@
+
+
+/* 1. GLOBAL SETTINGS */
+:root {
+    --primary: #315f70;
+    --primary-dark: #234653;
+    --secondary: #7da395;
+    --accent: #d7ae78;
+    --background: #f5f8f6;
+    --surface: #ffffff;
+    --surface-soft: #edf4f0;
+    --text: #26383b;
+    --muted: #718184;
+    --border: #dce6e1;
+    --shadow: 0 8px 28px rgba(35, 70, 83, 0.08);
+    --shadow-hover: 0 15px 35px rgba(35, 70, 83, 0.15);
+    --radius: 18px;
+    --transition: 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--secondary);
+}
+
+/* 2. SHARED HEADER AND NAVIGATION */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 16px 7%;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+    backdrop-filter: blur(12px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+#Brandlogo {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.brand-name {
+    color: var(--primary-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.brand-tagline {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.header-nav a {
+    position: relative;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.header-nav a::after {
+    position: absolute;
+    right: 0;
+    bottom: -7px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--secondary);
+    content: "";
+    transition: width var(--transition);
+}
+
+.header-nav a:hover {
+    color: var(--secondary);
+}
+
+.header-nav a:hover::after {
+    width: 100%;
+}
+
+/* 3. MAIN CONTENT AND TYPOGRAPHY */
+main {
+    width: min(1250px, 100%);
+    margin: 45px auto;
+    padding: 0 30px;
+}
+
+section {
+    margin-bottom: 65px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--primary-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.35;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: clamp(32px, 4vw, 48px);
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 30px;
+}
+
+h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+h4 {
+    font-size: 18px;
+}
+
+p {
+    margin: 12px 0;
+    color: var(--text);
+    font-size: 16px;
+}
+
+ul {
+    padding-left: 22px;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+/* 4. HOMEPAGE MAIN IMAGE */
+#main-image {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 0 0 30px 30px;
+}
+
+/* 5. HOMEPAGE HERO */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+    padding: 45px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+}
+
+.hero-copy {
+    padding: 10px;
+}
+
+.eyebrow {
+    margin-bottom: 15px;
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero-lead {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+/* Supports the homepage image even if it has no ID.
+   Also supports the older #side-image selector. */
+.hero > img,
+#side-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    transition: transform 0.5s ease;
+}
+
+.hero > img:hover,
+#side-image:hover {
+    transform: scale(1.025);
+}
+
+/* 6. BUTTONS */
+.primary-button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 13px 25px;
+    background: var(--primary);
+    color: #ffffff;
+    border-radius: 30px;
+    box-shadow: 0 5px 15px rgba(49, 95, 112, 0.2);
+    font-size: 15px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    background: var(--primary-dark);
+    color: #ffffff;
+    box-shadow: var(--shadow-hover);
+}
+
+/* 7. OVERVIEW INTRODUCTION */
+.intro-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.intro-grid article,
+.fact-card {
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.fact-card {
+    border-top: 5px solid var(--secondary);
+}
+
+.fact-card span {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.fact-card strong {
+    display: block;
+    margin-top: 12px;
+    color: var(--primary-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+}
+
+/* 8. OVERVIEW CAUSES */
+#causes-section {
+    margin: 60px 0;
+}
+
+#causes-main-title {
+    margin-bottom: 35px;
+    color: var(--primary-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    font-weight: 700;
+    text-align: center;
+}
+
+#cause-1,
+#cause-2,
+#cause-3 {
+    margin-bottom: 20px;
+    padding: 25px 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--secondary);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+#cause-1:hover,
+#cause-2:hover,
+#cause-3:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+#cause-title-1,
+#cause-title-2,
+#cause-title-3 {
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+#cause-description-1,
+#cause-description-2,
+#cause-description-3 {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* 9. STORY CARDS (if cards are added to .story-grid) */
+.story-section {
+    margin-top: 60px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.story-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.story-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.story-card img,
+.story-card svg {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.story-copy {
+    padding: 23px;
+}
+
+.story-copy h3 {
+    padding-bottom: 10px;
+    color: var(--primary);
+    border-bottom: 1px solid var(--border);
+}
+
+.story-copy p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* 10. STORIES PAGE */
+#stories {
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+#stories h3 {
+    color: var(--primary-dark);
+    font-size: 28px;
+}
+
+#stories p {
+    margin-bottom: 22px;
+    line-height: 1.9;
+}
+
+#storyimage {
+    width: 100%;
+    max-height: 350px;
+    margin: 20px 0;
+    object-fit: cover;
+    border-radius: 22px;
+}
+
+/* 11. SUPPORT PAGE */
+.support-section {
+    padding: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.support-list p {
+    margin: 18px 0;
+    padding: 20px;
+    background: var(--surface-soft);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.support-list p:hover {
+    transform: translateX(6px);
+    background: #e2eee8;
+}
+
+.support-list strong {
+    display: block;
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.support-list span {
+    display: block;
+    color: var(--muted);
+}
+
+/* 12. PERSPECTIVES PAGE — matches the supplied HTML */
+.perspective {
+    margin: 45px auto;
+    padding: 40px 30px;
+    background: linear-gradient(135deg, #f0f7f4, #ffffff);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.perspective > h2 {
+    text-align: center;
+}
+
+.perspective-intro {
+    max-width: 750px;
+    margin: 0 auto 35px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.8;
+}
+
+.perspective-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.perspective-card {
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--secondary);
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(30, 70, 110, 0.07);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.perspective-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-hover);
+}
+
+.perspective-card.elder {
+    border-top-color: #d4a373;
+}
+
+.perspective-card.family {
+    border-top-color: #6096ba;
+}
+
+.perspective-card.society {
+    border-top-color: #6b9b78;
+}
+
+.perspective-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 20px;
+    background: var(--surface-soft);
+    border-radius: 50%;
+    font-size: 32px;
+}
+
+.perspective-card h3 {
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+    font-size: 23px;
+}
+
+.perspective-card p {
+    color: var(--muted);
+}
+
+.perspective-card ul {
+    margin-top: 12px;
+    padding-left: 20px;
+}
+
+.perspective-card li {
+    margin-bottom: 10px;
+    color: #526575;
+    line-height: 1.75;
+}
+
+.perspective-conclusion {
+    margin-top: 35px;
+    padding: 28px;
+    background: var(--primary);
+    border-radius: 15px;
+    text-align: center;
+}
+
+.perspective-conclusion h3 {
+    margin-top: 0;
+    color: #ffffff;
+    font-size: 23px;
+}
+
+.perspective-conclusion p {
+    max-width: 800px;
+    margin: 10px auto 0;
+    color: #eef5f2;
+    line-height: 1.8;
+}
+
+/* Older optional table layout, if used on another page */
+#perspectives table {
+    width: 100%;
+    min-width: 550px;
+    background: #ffffff;
+    border-collapse: collapse;
+}
+
+#perspectives th {
+    padding: 18px;
+    background: var(--primary);
+    color: #ffffff;
+    text-align: left;
+}
+
+#perspectives td {
+    padding: 18px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+}
+
+#perspectives tr:nth-child(even) {
+    background: var(--surface-soft);
+}
+
+/* 13. COMMUNITY DISCUSSIONS — matches stories.html */
+.community-section {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 30px 20px;
+}
+
+.community-heading {
+    margin-bottom: 30px;
+}
+
+.community-heading h2 {
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+    font-size: 28px;
+}
+
+.community-heading p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.discussion-box {
+    margin-bottom: 35px;
+    padding: 25px;
+    background: #f8f7f2;
+    border: 1px solid #e5e1d5;
+    border-radius: 12px;
+}
+
+.discussion-box h3 {
+    margin-bottom: 18px;
+    color: var(--primary-dark);
+}
+
+.discussion-box input,
+.discussion-box textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 13px;
+    border: 1px solid #d5d5d5;
+    border-radius: 7px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.discussion-box input:focus,
+.discussion-box textarea:focus {
+    outline: 2px solid rgba(125, 163, 149, 0.3);
+    border-color: var(--secondary);
+}
+
+.discussion-box textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.comment-submit {
+    padding: 12px 22px;
+    background: #526b58;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.comment-submit:hover {
+    transform: translateY(-2px);
+    background: #354b3b;
+}
+
+.discussion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.discussion-header h3 {
+    color: var(--primary-dark);
+}
+
+.discussion-header span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#commentList:empty {
+    display: none;
+}
+
+.comment-card {
+    margin-bottom: 16px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e8e5dd;
+    border-radius: 10px;
+}
+
+.comment-user {
+    margin-bottom: 5px;
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.comment-date {
+    margin-bottom: 12px;
+    color: #999999;
+    font-size: 12px;
+}
+
+.comment-message {
+    color: #444444;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.comment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.comment-actions button {
+    padding: 3px 0;
+    background: none;
+    border: none;
+    color: #647966;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.comment-actions button:hover {
+    color: var(--primary-dark);
+}
+
+.reply-area {
+    margin-top: 15px;
+    margin-left: 20px;
+    padding-left: 15px;
+    border-left: 2px solid #dce4d9;
+}
+
+.reply-form {
+    display: none;
+    margin-top: 12px;
+}
+
+.reply-form.active {
+    display: block;
+}
+
+.reply-form input {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 10px;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+}
+
+.reply-form button {
+    padding: 8px 14px;
+    background: #526b58;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.reply-item {
+    margin-top: 10px;
+    padding: 12px;
+    background: #f8f7f2;
+    border-radius: 6px;
+}
+
+.empty-comments {
+    padding: 25px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Compatibility with older comment-section IDs */
+#comment-section {
+    width: 88%;
+    max-width: 950px;
+    margin: 80px auto;
+    padding: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+#comment-name,
+#comment-message {
+    display: block;
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 15px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+#comment-message {
+    min-height: 140px;
+    resize: vertical;
+}
+
+#comment-submit {
+    padding: 13px 28px;
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* 14. REFERENCES / CREDITS, IF USED */
+.references,
+.credits-section {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.references h1,
+.credits-section h1 {
+    font-size: 34px;
+}
+
+.references .intro {
+    margin-bottom: 25px;
+    color: var(--muted);
+}
+
+.reference-list p {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.reference-list a {
+    display: block;
+    margin-top: 8px;
+}
+
+.back-home {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+/* 15. FOOTER */
+footer {
+    margin-top: 60px;
+    padding: 30px;
+    background: var(--primary-dark);
+    color: #ffffff;
+    text-align: center;
+    font-size: 14px;
+}
+
+footer p {
+    color: #e2eeea;
+}
+
+/* 16. OPTIONAL WAVE BACKGROUND */
+.wave-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(to bottom, #ffffff 0%, #eff6f2 55%, #dce9e5 100%);
+    clip-path: ellipse(110% 75% at 50% 100%);
+}
+
+/* 17. FIGURES AND IMAGE CAPTIONS */
+figcaption {
+    padding: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* 18. TABLET RESPONSIVENESS */
+@media (max-width: 900px) {
+    .site-header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .header-nav {
+        justify-content: center;
+    }
+
+    .hero,
+    .intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-grid,
+    .perspective-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero > img,
+    #side-image {
+        height: 350px;
+    }
+}
+
+/* 19. MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    body {
+        font-size: 15px;
+    }
+
+    main {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .site-header {
+        padding: 15px;
+    }
+
+    #Brandlogo {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+    }
+
+    .brand-name {
+        font-size: 19px;
+    }
+
+    .brand-tagline {
+        font-size: 11px;
+    }
+
+    .header-nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .header-nav a {
+        font-size: 12px;
+    }
+
+    #main-image {
+        height: 200px;
+        border-radius: 0 0 18px 18px;
+    }
+
+    .hero {
+        gap: 22px;
+        padding: 20px;
+    }
+
+    .hero > img,
+    #side-image {
+        height: 260px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    .story-grid,
+    .perspective-container {
+        grid-template-columns: 1fr;
+    }
+
+    .story-card svg,
+    .story-card img {
+        height: 210px;
+    }
+
+    #causes-main-title {
+        font-size: 27px;
+    }
+
+    #cause-1,
+    #cause-2,
+    #cause-3 {
+        padding: 20px;
+    }
+
+    .support-section,
+    #stories {
+        padding: 22px;
+    }
+
+    .perspective {
+        padding: 25px 15px;
+    }
+
+    .perspective-card {
+        padding: 22px;
+    }
+
+    .perspective > h2 {
+        font-size: 27px;
+    }
+
+    .community-section {
+        padding: 20px 15px;
+    }
+
+    .community-heading h2 {
+        font-size: 23px;
+    }
+
+    .discussion-header {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    #comment-section {
+        width: 94%;
+        margin: 45px auto;
+        padding: 22px;
+    }
+
+    .references,
+    .credits-section {
+        margin: 20px 15px;
+        padding: 22px;
+    }
+
+    footer {
+        padding: 22px;
+    }
+}
+p{
+    font-size: xx-large;
+    font-weight: 200px;
+}
+#storyimage{
+    border-radius: 30px;
+    width: 100%;
+    height: 250px;
+}
+.side-image {
+    width: 100%;
+    max-width: 450px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+.suggestion-section {
+    padding: 60px 20px;
+    background-color: #f5f8f6;
+}
+
+.suggestion-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.suggestion-box h2 {
+    color: #315f70;
+    margin-bottom: 12px;
+}
+
+.suggestion-box p {
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.suggestion-box input,
+.suggestion-box textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #d5ded9;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.suggestion-box textarea {
+    resize: vertical;
+}
+
+.suggestion-box button {
+    background-color: #315f70;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.suggestion-box button:hover {
+    background-color: #234653;
+}
+body {
+    background-image: url("Images/https://www.alamy.com/old-bhutanese-buddhist-man-praying-isolated-on-black-background-image62875599.html.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}

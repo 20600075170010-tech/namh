@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stories - Solitude of Elders</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+
+        <div class="brand">
+
+            <img
+                src="Images/mk.png"
+                id="Brandlogo"
+                alt="Bridge and Kin Logo"
+            >
+
+            <div>
+                <div class="brand-name">Bridge&Kin</div>
+                <div class="brand-tagline">To work as one</div>
+            </div>
+
+        </div>
+
+        <!-- Navigation -->
+        <nav class="header-nav">
+            <a href="index.html">Home</a>
+            <a href="overview.html">Overview</a>
+            <a href="stories.html">Stories</a>
+            <a href="support.html">Support</a>
+            <a href="perspectives.html">Perspective</a>
+        </nav>
+
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <div class="story-grid">
+            <!-- Your original SVG story cards -->
+        </div>
+
+        <!-- Stories Section -->
+        <section class="stories section" id="stories">
+
+            <h3>Stories that are not heard</h3>
+
+            <img
+                src="Images/r.avif"
+                id="storyimage"
+                alt="Elderly person"
+            >
+
+            <p>
+                Nim Dorji (77, Thimphu): Reported by BBS, Dorji raised
+                four children who went on to live in Thimphu, Australia,
+                and Sri Lanka, with one daughter staying behind to care
+                for him. Even with family support, he described long
+                stretches apart and occasional reunions around annual
+                religious gatherings.
+            </p>
+
+            <p>
+                Bemo and Drao (Thimphu gathering): Bemo spoke about
+                wanting to go on pilgrimage without the money or
+                transport to join others, while Drao, whose children
+                live abroad, described how rare group gatherings
+                briefly eased loneliness.
+            </p>
+
+        </section>
+
+        <!-- Community Discussion Section -->
+        <section class="community-section">
+
+            <div class="community-heading">
+
+                <h2>Community Discussions</h2>
+
+                <p>
+                    Share your thoughts, experiences and perspectives.
+                    Every voice deserves to be heard.
+                </p>
+
+            </div>
+
+            <div class="discussion-box">
+
+                <h3>Join the conversation</h3>
+
+                <form id="commentForm">
+
+                    <input
+                        type="text"
+                        id="commentName"
+                        placeholder="Your name (or Anonymous)"
+                        required
+                    >
+
+                    <textarea
+                        id="commentText"
+                        placeholder="Share your thoughts or experience..."
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="comment-submit">
+                        Post Comment
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="discussion-header">
+
+                <h3>Community Conversations</h3>
+
+                <span id="commentCount">0 comments</span>
+
+            </div>
+
+            <div id="commentList">
+                <!-- Comments will appear here -->
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        © All Rights Reserved | Solitude of Elders
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="comments.js"></script>
+
+</body>
+</html>
